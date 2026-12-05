@@ -257,20 +257,18 @@ if ($resolvedWinFishDir -and (Test-Path (Join-Path $resolvedWinFishDir ".git")))
 }
 
 # Get origin repo URL to generate release URLs
+$repoOwner = "benyoung32"
+$repoName = "Archipelago"
 try {
     $remoteUrl = (git -C $repoRoot remote get-url origin 2>$null).Trim()
     if ($remoteUrl -match 'github\.com[:/]([^/]+)/([^.]+)(\.git)?') {
         $repoOwner = $Matches[1]
         $repoName = $Matches[2]
-        $repoWebUrl = "https://github.com/$repoOwner/$repoName"
-    }
-    else {
-        $repoWebUrl = "https://github.com/benyoung32/Archipelago"
     }
 }
 catch {
-    $repoWebUrl = "https://github.com/benyoung32/Archipelago"
 }
+$repoWebUrl = "https://github.com/$repoOwner/$repoName"
 
 # -----------------------------------------------------------------------------
 # 4. GitHub CLI (gh) Pre-flight Check
@@ -515,6 +513,8 @@ $rawPatchNotes
 
 Log-Info "Loading setup guide from $setupDocPath..."
 $setupGuideBlock = $(Get-Content -Path $setupDocPath -Raw -Encoding utf8).Trim()
+$docsRawBaseUrl = "https://raw.githubusercontent.com/$repoOwner/$repoName/$Tag/worlds/insaniquarium/docs"
+$setupGuideBlock = $setupGuideBlock -replace '(!\[[^\]]*\]\()(?:\./)?(imgs/[^)\s]+)', "`$1$docsRawBaseUrl/`$2"
 
 $winFishAssetLine = if (-not $SkipWinFish -and $resolvedWinFishDir -and (Test-Path $stagedWinFishZip)) {
     "`n- **``winfish-source-v$Version.zip``**: Source code of the WinFish Archipelago client."
@@ -529,8 +529,6 @@ elseif ($NotesFile -and (Test-Path $NotesFile)) {
 }
 else {
     $releaseNotesContent = @"
-# $gameName APWorld v$Version
-
 Archipelago world integration for **Insaniquarium Deluxe**
 $setupGuideBlock
 ---

@@ -175,13 +175,14 @@ class DeathLinkAmnesty(Range):
     range_end = 100
     default = 10
 
+# TODO: add kill 1 random fish effect
 class DeathLinkEffect(Choice):
     """Choose what happens when you receive a Death Link from another player.
     Kill All Fish: Instantly kills all fish currently in your tank.
-    Activate Trap: Queues a random trap."""
+    queue Trap: Queues a random trap."""
     display_name = "Death Link Receive Effect"
     option_kill_all_fish = 0
-    option_activate_trap = 1
+    option_queue_trap = 1
     default = 0
 
 
@@ -213,7 +214,7 @@ class InsaniquariumOptions(PerGameCommonOptions):
 
 
 insaniquarium_option_groups = [
-    OptionGroup("Game Options", [
+    OptionGroup("Starting Options", [
         StartingTank,
         UpgradeAvailability,
         StartingPetSlots,

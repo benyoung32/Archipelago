@@ -34,12 +34,40 @@ game: Insaniquarium Deluxe
 requires:
   version: 0.6.7 # Version of Archipelago required for this yaml to work as expected.
   game:
-    Insaniquarium Deluxe: 0.3.0 # Version of the world required for this yaml to work as expected.
+    Insaniquarium Deluxe: 0.3.1 # Version of the world required for this yaml to work as expected.
 
 Insaniquarium Deluxe:
   ################
   # Game Options #
   ################
+  progression_balancing:
+    # A system that can move progression earlier, to try and prevent the player from getting stuck and bored early.
+    # 
+    # A lower setting means more getting stuck. A higher setting means less getting stuck.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 99
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-99: 0 # random value between 0 and 99
+    disabled: 0 # equivalent to 0
+    normal: 50 # equivalent to 50
+    extreme: 0 # equivalent to 99
+
+  accessibility:
+    # Set rules for reachability of your items/locations.
+    # 
+    # **Full:** ensure everything can be reached and acquired.
+    # 
+    # **Minimal:** ensure what is needed to reach your goal can be acquired.
+    full: 50
+    minimal: 0
+
+  ####################
+  # Starting Options #
+  ####################
   starting_tank:
     # Choose which tank you start with.
     # Randomized: A random tank unlock (Tank 1 through 4) is given as starting inventory.
@@ -263,9 +291,9 @@ Insaniquarium Deluxe:
   death_link_effect:
     # Choose what happens when you receive a Death Link from another player.
     # Kill All Fish: Instantly kills all fish currently in your tank.
-    # Activate Trap: Queues a random trap.
+    # queue Trap: Queues a random trap.
     kill_all_fish: 50
-    activate_trap: 0
+    queue_trap: 0
 
   ###########################
   # Item & Location Options #
