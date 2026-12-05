@@ -502,18 +502,26 @@ if (Test-Path $patchNotesPath) {
     if ($rawPatchNotes) {
         $patchNotesBlock = @"
 
----
-
 ## What's New in v$Version
 
 $rawPatchNotes
+
 "@
     }
 }
 
 Log-Info "Loading setup guide from $setupDocPath..."
 $setupGuideBlock = $(Get-Content -Path $setupDocPath -Raw -Encoding utf8).Trim()
-$docsRawBaseUrl = "https://raw.githubusercontent.com/$repoOwner/$repoName/$Tag/worlds/insaniquarium/docs"
+$docsRef = $Target
+try {
+    $headSha = (git -C $repoRoot rev-parse HEAD 2>$null).Trim()
+    if ($LASTEXITCODE -eq 0 -and $headSha) {
+        $docsRef = $headSha
+    }
+}
+catch {
+}
+$docsRawBaseUrl = "https://raw.githubusercontent.com/$repoOwner/$repoName/$docsRef/worlds/insaniquarium/docs"
 $setupGuideBlock = $setupGuideBlock -replace '(!\[[^\]]*\]\()(?:\./)?(imgs/[^)\s]+)', "`$1$docsRawBaseUrl/`$2"
 
 $winFishAssetLine = if (-not $SkipWinFish -and $resolvedWinFishDir -and (Test-Path $stagedWinFishZip)) {
@@ -529,11 +537,8 @@ elseif ($NotesFile -and (Test-Path $NotesFile)) {
 }
 else {
     $releaseNotesContent = @"
-Archipelago world integration for **Insaniquarium Deluxe**
-$setupGuideBlock
----
 $patchNotesBlock
----
+$setupGuideBlock
 
 ## Release Assets
 - **``insaniquarium.apworld``**: Archipelago game world package.

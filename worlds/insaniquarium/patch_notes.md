@@ -9,3 +9,4 @@
 ### Planned Features
 
 - **Tracker integration** - Integrate APWorld with pop tracker
+- **Shell shop** - Optionally place some locations within the virtual tank to make bonus shells important for the archipelago
