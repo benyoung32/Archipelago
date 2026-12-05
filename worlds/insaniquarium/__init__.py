@@ -70,7 +70,9 @@ class InsaniquariumWorld(World):
         )
         self.starting_item_names = [self.starting_tank_unlock]
         self.multiworld.push_precollected(self.create_item(self.starting_tank_unlock))
-
+        self.multiworld.local_early_items[self.player][item_data.FOOD_QUALITY] = 1
+        self.multiworld.early_items[self.player][item_data.WEAPON_UPGRADE] = 2
+        
         # If time trials or challenge mode are required to win, ensure their checks are included
         if self.options.time_trial_required and not self.options.include_time_trials:
             self.options.include_time_trials.value = 1
