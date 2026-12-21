@@ -178,9 +178,11 @@ class DeathLinkAmnesty(Range):
 # TODO: add kill 1 random fish effect
 class DeathLinkEffect(Choice):
     """Choose what happens when you receive a Death Link from another player.
+    Kill One Fish: Instantly kills one random fish in your tank.
     Kill All Fish: Instantly kills all fish currently in your tank.
-    queue Trap: Queues a random trap."""
+    Queue Trap: Queues a random trap."""
     display_name = "Death Link Receive Effect"
+    option_kill_one_fish = 2
     option_kill_all_fish = 0
     option_queue_trap = 1
     default = 0

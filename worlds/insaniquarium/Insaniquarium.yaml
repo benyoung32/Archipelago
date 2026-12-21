@@ -34,7 +34,7 @@ game: Insaniquarium Deluxe
 requires:
   version: 0.6.7 # Version of Archipelago required for this yaml to work as expected.
   game:
-    Insaniquarium Deluxe: 0.3.1 # Version of the world required for this yaml to work as expected.
+    Insaniquarium Deluxe: 0.3.2 # Version of the world required for this yaml to work as expected.
 
 Insaniquarium Deluxe:
   ################
@@ -290,8 +290,10 @@ Insaniquarium Deluxe:
 
   death_link_effect:
     # Choose what happens when you receive a Death Link from another player.
+    # Kill One Fish: Instantly kills one random fish in your tank.
     # Kill All Fish: Instantly kills all fish currently in your tank.
-    # queue Trap: Queues a random trap.
+    # Queue Trap: Queues a random trap.
+    kill_one_fish: 0
     kill_all_fish: 50
     queue_trap: 0
 

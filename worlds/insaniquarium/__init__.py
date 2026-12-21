@@ -172,6 +172,7 @@ class InsaniquariumWorld(World):
             "upgrade_availability": self.options.upgrade_availability.value,
             "aliensanity": bool(self.options.aliensanity.value),
             "starting_pet_slots": self.options.starting_pet_slots.value,
+            "pet_slot_items": self.options.pet_slot_items.value,
             "bonus_pet_locations": self.options.bonus_pet_locations.value,
             "death_link": bool(self.options.death_link.value),
             "death_link_amnesty": self.options.death_link_amnesty.value,
